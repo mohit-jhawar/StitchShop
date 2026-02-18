@@ -73,8 +73,16 @@ app.get('/api/health', (req, res) => {
 });
 
 // Error handling middleware
+// Error handling middleware
 app.use((err, req, res, next) => {
   console.error('GLOBAL ERROR HANDLER:', err.stack);
+
+  // Log to file
+  const fs = require('fs');
+  const path = require('path');
+  const logEntry = `[${new Date().toISOString()}] ERROR: ${err.message}\nSTACK: ${err.stack}\n\n`;
+  fs.appendFileSync(path.join(__dirname, 'error.log'), logEntry);
+
   res.status(500).json({
     message: 'Something went wrong!',
     error: err.message,

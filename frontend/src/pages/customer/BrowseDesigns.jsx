@@ -5,6 +5,7 @@ import { getDesignsAPI, toggleWishlistAPI } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
+import { getImageUrl } from '../../utils/imageUrl';
 
 const ALL_TAGS = ['bridal', 'casual', 'party', 'office', 'designer', 'traditional', 'modern'];
 
@@ -133,7 +134,7 @@ const BrowseDesigns = () => {
                     <span className="text-5xl">🎨</span>
                   </div>
                   {design.image && (
-                    <img src={design.image} alt={design.title}
+                    <img src={getImageUrl(design.image)} alt={design.title}
                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-400"
                       onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                   )}

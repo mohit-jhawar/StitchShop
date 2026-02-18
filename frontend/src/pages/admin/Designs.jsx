@@ -4,6 +4,7 @@ import api, { getDesignsAPI, deleteDesignAPI } from '../../services/api';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
 import ConfirmDialog from '../../components/common/ConfirmDialog';
+import { getImageUrl } from '../../utils/imageUrl';
 
 const ALL_TAGS = ['bridal', 'casual', 'party', 'office', 'designer', 'traditional', 'modern'];
 
@@ -14,7 +15,7 @@ const Designs = () => {
   const [editingDesign, setEditingDesign] = useState(null);
   const [form, setForm] = useState({ title: '', price: '', description: '', tags: [], image: null });
   const [saving, setSaving] = useState(false);
-  const [confirm, setConfirm] = useState({ open: false, title: '', message: '', confirmLabel: 'Delete', onConfirm: () => {} });
+  const [confirm, setConfirm] = useState({ open: false, title: '', message: '', confirmLabel: 'Delete', onConfirm: () => { } });
   const openConfirm = (opts) => setConfirm({ open: true, confirmLabel: 'Delete', ...opts });
   const closeConfirm = () => setConfirm((c) => ({ ...c, open: false }));
 
@@ -129,7 +130,7 @@ const Designs = () => {
                   <span className="text-5xl">🎨</span>
                 </div>
                 {design.image && (
-                  <img src={design.image} alt={design.title}
+                  <img src={getImageUrl(design.image)} alt={design.title}
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                 )}
@@ -204,11 +205,10 @@ const Designs = () => {
                 <div className="flex flex-wrap gap-2">
                   {ALL_TAGS.map((tag) => (
                     <button key={tag} type="button" onClick={() => toggleTag(tag)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-semibold border capitalize transition-all ${
-                        form.tags.includes(tag)
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold border capitalize transition-all ${form.tags.includes(tag)
                           ? 'bg-indigo-600 text-white border-indigo-600'
                           : 'border-gray-200 text-gray-600 hover:border-indigo-300 hover:text-indigo-600'
-                      }`}>
+                        }`}>
                       {tag}
                     </button>
                   ))}
@@ -223,7 +223,7 @@ const Designs = () => {
                   className="w-full text-sm text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
                   {...(!editingDesign ? { required: true } : {})} />
                 {editingDesign?.image && !form.image && (
-                  <img src={editingDesign.image} alt="Current" className="mt-2 h-16 w-16 object-cover rounded-lg border border-gray-200"
+                  <img src={getImageUrl(editingDesign.image)} alt="Current" className="mt-2 h-16 w-16 object-cover rounded-lg border border-gray-200"
                     onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                 )}
               </div>

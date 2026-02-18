@@ -1,6 +1,6 @@
 const BlouseDesign = require('../models/BlouseDesign');
 
-const toDataUri = (file) => `data:${file.mimetype};base64,${file.buffer.toString('base64')}`;
+
 
 exports.getAllDesigns = async (req, res) => {
   try {
@@ -34,6 +34,9 @@ exports.getDesignById = async (req, res) => {
 
 exports.createDesign = async (req, res) => {
   try {
+    console.log('Creating design. Body:', req.body);
+    console.log('File:', req.file);
+
     const { title, price, description, tags } = req.body;
     if (!req.file) return res.status(400).json({ message: 'Image is required' });
 
@@ -50,6 +53,7 @@ exports.createDesign = async (req, res) => {
     });
     res.status(201).json(design);
   } catch (error) {
+    console.error('SERVER ERROR in createDesign:', error);
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };

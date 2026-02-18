@@ -44,7 +44,7 @@ This guide outlines how to deploy the **StitchShop** application to production u
 
 ---
 
-## Step 3: Frontend Deployment (Vercel)
+## Step 3 (Option A): Frontend Deployment (Vercel) - Recommended
 
 1.  **New Project**: Log in to Vercel and click "Add New..." > "Project".
 2.  **Import Repo**: Select your GitHub repository.
@@ -56,9 +56,32 @@ This guide outlines how to deploy the **StitchShop** application to production u
 4.  **Environment Variables**:
     - Add the following variable:
         - `VITE_API_URL`: (Your Backend URL from Step 2, e.g., `https://stitch-shop-backend.onrender.com/api`)
-        - **Note**: Ensure you add `/api` at the end if your backend routes are prefixed with it (which they are).
+        - **Note**: Ensure you add `/api` at the end if your backend routes are prefixed with it.
 5.  **Deploy**: Click "Deploy".
-6.  **Copy Frontend URL**: Once deployed, copy the domain (e.g., `https://stitch-shop-frontend.vercel.app`).
+
+---
+
+## Step 3 (Option B): Frontend Deployment (Render)
+
+If you prefer to keep everything on Render:
+
+1.  **New Static Site**: Log in to Render and click "New" > "Static Site".
+2.  **Connect Repo**: Select your GitHub repository.
+3.  **Configure**:
+    - **Name**: `stitch-shop-frontend`.
+    - **Root Directory**: `frontend`.
+    - **Build Command**: `npm install && npm run build`.
+    - **Publish Directory**: `dist`.
+4.  **Environment Variables**:
+    - Add `VITE_API_URL` with your Backend URL (e.g., `https://stitch-shop-backend.onrender.com/api`).
+5.  **Redirects/Rewrites** (Critical for React Router):
+    - Go to **Redirects/Rewrites** tab in your Render Static Site settings.
+    - Add a rule:
+        - **Source**: `/*`
+        - **Destination**: `/index.html`
+        - **Action**: `Rewrite`
+    - This ensures that refreshing a page like `/profile` doesn't give a 404 error.
+6.  **Deploy**: Click "Create Static Site".
 
 ---
 

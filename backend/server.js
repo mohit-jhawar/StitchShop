@@ -21,8 +21,29 @@ process.on('uncaughtException', (err) => {
 connectDB();
 
 // Middleware
+// Middleware
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:3000',
+  process.env.CLIENT_URL,
+  process.env.VITE_API_URL // In case they set this instead
+].filter(Boolean);
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+
+    // Check if origin is allowed
+    // We check if the allowedOrigins array includes the origin, OR if the origin basically matches the CLIENT_URL
+    // The loose check usually helps if there are trailing slashes issues
+    if (allowedOrigins.some(o => o.includes(origin) || origin.includes(o))) {
+      callback(null, true);
+    } else {
+      console.log('Blocked by CORS:', origin);
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']

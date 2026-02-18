@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+}
+
+/* Customer portal — warm blush dot pattern */
+.bg-pattern-dots {
+  background-color: #fff7fb;
+  background-image: radial-gradient(#fbcfe8 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* Admin portal — subtle indigo grid */
+.bg-pattern-grid {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Star rating */
+.star-btn {
+  @apply text-3xl cursor-pointer transition-transform hover:scale-125 focus:outline-none;
+}
